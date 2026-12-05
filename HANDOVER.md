@@ -59,7 +59,7 @@ Auf dem Handy blendet die Seite die QR-Codes aus und zeigt nur Links.
 
 ## Offen
 - [x] Zum Launch (16.11.2026): Ziel von `/app` in `vercel.json` auf den App-Store-Link stellen, "Bald im App Store" in `_quellen/build.py` ändern und das Smart App Banner in beide Startseiten setzen (siehe `README.md`).
-- [ ] Datenschutz zu Texas Scramble und App 1.1 (5.12.2026, PR `datenschutz-texas-scramble`): mergen, sobald die Gründer zugestimmt haben. Texas Scramble ist seit 1.12.2026 live, der Teil ist also sofort fällig. Danach im App-Repo den Punkt in `docs/10-todo.md` abhaken.
+- [ ] Datenschutz zu Texas Scramble und App 1.1 (5.12.2026, PR #23): mergen, sobald die Gründer zugestimmt haben. Texas Scramble ist seit 1.12.2026 live, der Teil ist also sofort fällig. Danach im App-Repo den Punkt in `docs/10-todo.md` abhaken.
 - [ ] Vercel-Tarif klären: Hobby ist nur für nicht kommerzielle Nutzung, sauber wäre Pro (siehe `README.md`).
 - [ ] Zugang zu Vercel für David. Im Hobby-Tarif nicht möglich, im Pro-Tarif über ein Team.
 - [x] Datenschutzerklärung ergänzen, sobald das eigene SMTP (Resend) für Anmeldecodes läuft (7.11.2026).
