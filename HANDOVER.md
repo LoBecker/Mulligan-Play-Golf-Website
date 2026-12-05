@@ -2,7 +2,7 @@
 
 Alles, was man braucht, um an der Website weiterzuarbeiten, ohne das App-Repo lesen zu müssen. Technische Einrichtung (Vercel, DNS, Postfach) steht in `README.md`.
 
-Stand: 7.11.2026
+Stand: 5.12.2026
 
 ## Worum es geht
 - Coming-Soon-Seite für die iOS App **Mulligan: Play Golf** (Name im App Store, auf dem Homescreen "Mulligan").
@@ -59,6 +59,7 @@ Auf dem Handy blendet die Seite die QR-Codes aus und zeigt nur Links.
 
 ## Offen
 - [x] Zum Launch (16.11.2026): Ziel von `/app` in `vercel.json` auf den App-Store-Link stellen, "Bald im App Store" in `_quellen/build.py` ändern und das Smart App Banner in beide Startseiten setzen (siehe `README.md`).
+- [ ] Datenschutz zu Texas Scramble und App 1.1 (5.12.2026, PR #23): mergen, sobald die Gründer zugestimmt haben. Texas Scramble ist seit 1.12.2026 live, der Teil ist also sofort fällig. Danach im App-Repo den Punkt in `docs/10-todo.md` abhaken.
 - [ ] Vercel-Tarif klären: Hobby ist nur für nicht kommerzielle Nutzung, sauber wäre Pro (siehe `README.md`).
 - [ ] Zugang zu Vercel für David. Im Hobby-Tarif nicht möglich, im Pro-Tarif über ein Team.
 - [x] Datenschutzerklärung ergänzen, sobald das eigene SMTP (Resend) für Anmeldecodes läuft (7.11.2026).
@@ -67,6 +68,7 @@ Auf dem Handy blendet die Seite die QR-Codes aus und zeigt nur Links.
 - [ ] Geplante Wortmarke: In `docs/recht/checkliste-gbr.md` im App-Repo steht "Mulligan: Play Golf". Die Markenrecherche steht noch aus.
 
 ## Verlauf
+- 5.12.2026: Datenschutz zu Texas Scramble (seit 1.12.2026 in der Produktion): Teamkarte bei 2 gegen 2 gilt für beide im Team, jede Person aus dem Team kann sie eintragen und ändern, das andere Team bestätigt. Zählt nicht für Statistik und Bestenlisten. Dazu die Funktionen von App 1.1: Karte mit Clubs und Matches (Apple Karten), Standortfrage in der Einführung, Stärke und Baustelle (nur auf dem iPhone), Darstellung und Abschlagsfarbe auf dem Gerät, Demo-Konto für Apples Prüfung, Wortliste für Bahnen-Meldungen und eigene Plätze. Stand 5.12.2026.
 - 28.11.2026: Hell und Dunkel (Entscheidung David). Ohne Wahl folgt die Seite dem Gerät, der runde Knopf neben DE/EN schaltet um und merkt sich die Wahl im Browser (localStorage "theme", `assets/theme.js`). Dafür CSP `script-src 'self'` statt `'none'`. Hell im Stil der Instagram-Videos, Farben als Variablen am Anfang und Ende von `assets/site.css`, Logos in Tinte (`*-dunkel.svg`). Datenschutz Abschnitt "Keine Cookies" in beiden Sprachen angepasst, Stand 28.11.2026 (David).
 - 25.11.2026: Auf dem Handy ist der Knopf unter dem Hero jetzt ein echter Link zur App im App Store (vorher nur Text, Antippen tat nichts). Beschriftung "Im App Store laden" / "Download on the App Store". Beschreibung für Suchmaschinen und Teilen-Vorschau sagt nicht mehr "bald im App Store" (David).
 - 13.11.2026: Prüfung neuer Fotos vor dem Veröffentlichen (App Store Richtlinie 1.2, Entscheidung der Gründer): Datenschutz `#app-fotopruefung` mit Zweck, Rechtsgrundlagen und Fristen, Resend auch für den Hinweis auf wartende Fotos, ersetzte Fotos spätestens am nächsten Tag gelöscht. AGB § 8 Abs. 4 und § 11 Werkzeuge. AGB-Fassung bleibt 1.0, Entscheidung der Gründer offen.
