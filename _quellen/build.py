@@ -90,6 +90,14 @@ T = {
         "nf_title": "Seite nicht gefunden · Mulligan",
         "nf_h1": "Diese Seite gibt es nicht.",
         "nf_p": "Vielleicht ein Tippfehler. Auf der Startseite geht es weiter.",
+        # Einladung über einen Match-Link ohne installierte App (/m/<code>, Entscheidung David 12.12.2026)
+        "m_title": "Ein Match bei Mulligan",
+        "m_desc": "Tipp auf den Link, um das Match in der App zu öffnen.",
+        "m_kicker": "Einladung zum Match",
+        "m_h1": "Ein Match wartet <em>auf dich.</em>",
+        "m_p": "Club, Zeit und Flight siehst du in der App. Dort trittst du mit einem Tipp bei.",
+        "m_button": "Im App Store laden",
+        "m_hint": "Schon installiert? Tipp den Link in der Nachricht noch einmal an, dann öffnet sich das Match.",
     },
     "en": {
         "lang": "en",
@@ -155,6 +163,13 @@ T = {
         "nf_title": "Page not found · Mulligan",
         "nf_h1": "This page doesn't exist.",
         "nf_p": "Maybe a typo. Head back to the home page.",
+        "m_title": "A match on Mulligan",
+        "m_desc": "Tap the link to open the match in the app.",
+        "m_kicker": "Match invite",
+        "m_h1": "A match is <em>waiting for you.</em>",
+        "m_p": "You'll see the club, time and flight in the app. Join with one tap.",
+        "m_button": "Download on the App Store",
+        "m_hint": "Already installed? Tap the link in the message again to open the match.",
     },
 }
 
@@ -176,6 +191,7 @@ PAIRS = {
     "datenschutz": ("/datenschutz", "/en/privacy"),
     "agb": ("/agb", "/en/terms"),
     "partner": ("/partner", "/en/partner"),
+    "match": ("/m", "/en/m"),
 }
 
 PARTNER_SUBJECT = {"de": "Partneranfrage%20Mulligan", "en": "Partner%20request%20Mulligan"}
@@ -265,7 +281,8 @@ def head(t, title, desc, path, key, noindex=False):
     canonical = DOMAIN + (path if path != "/" else "/")
     robots = '\n<meta name="robots" content="noindex">' if noindex else ""
     # Smart App Banner von Safari auf den Startseiten, seit dem Start im App Store (16.11.2026)
-    if key == "home" and not noindex:
+    # und auf der Einladung zum Match (/m), die nur ohne installierte App erscheint
+    if (key == "home" and not noindex) or key == "match":
         robots += f'\n<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">'
     return f"""<!doctype html>
 <html lang="{t['lang']}">
@@ -591,6 +608,23 @@ def notfound(t):
     return head(t, t["nf_title"], t["nf_p"], "/404", "home", noindex=True) + header(t, "home") + body + footer(t)
 
 
+def match_invite(t):
+    """Ziel von Match-Links, wenn die App fehlt. Mit App öffnet der Link das Match direkt (Universal Links,
+    .well-known/apple-app-site-association). Ohne Daten zum Match: Club und Zeit stehen im geteilten Text."""
+    path = "/m" if t["lang"] == "de" else "/en/m"
+    body = f"""<main id="inhalt" class="notfound">
+  <div class="wrap">
+    <p class="kicker">{t['m_kicker']}</p>
+    <h1>{t['m_h1']}</h1>
+    <p>{t['m_p']}</p>
+    <a class="mail" href="https://apps.apple.com/app/id{APP_STORE_ID}">{t['m_button']}</a>
+    <p class="mail-alt">{t['m_hint']}</p>
+  </div>
+</main>
+"""
+    return head(t, t["m_title"], t["m_desc"], path, "match", noindex=True) + header(t, "match") + body + footer(t)
+
+
 def write(rel, content):
     if content is None:
         return
@@ -617,3 +651,5 @@ write("en/terms.html", legal_page(en, "agb", "Terms of Use", "terms-en.html", "/
 write("partner.html", partner(de, "de"))
 write("en/partner.html", partner(en, "en"))
 write("404.html", notfound(de))
+write("m.html", match_invite(de))
+write("en/m.html", match_invite(en))

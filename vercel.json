@@ -9,7 +9,15 @@
     { "source": "/terms", "destination": "/en/terms", "permanent": true },
     { "source": "/nutzungsbedingungen", "destination": "/agb", "permanent": true }
   ],
+  "rewrites": [
+    { "source": "/m/:code", "destination": "/m" },
+    { "source": "/en/m/:code", "destination": "/en/m" }
+  ],
   "headers": [
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [ { "key": "Content-Type", "value": "application/json" } ]
+    },
     {
       "source": "/(.*)",
       "headers": [
