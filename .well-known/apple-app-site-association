@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "FDL6262UHK.com.mulligan-playgolf.app"
+        ],
+        "components": [
+          {
+            "/": "/m/*",
+            "comment": "Match-Link"
+          },
+          {
+            "/": "/en/m/*",
+            "comment": "Match-Link, englisch"
+          }
+        ]
+      }
+    ]
+  }
+}
