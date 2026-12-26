@@ -221,7 +221,7 @@ P = {
         "get_h2": "Euer Event in der App. <em>Eure Leute am Platz.</em>",
         "get": [
             ("flag", "Events, die gesehen werden", "Wir legen euer Event in der App an, mit Titel, Ort, Zeit, Plätzen, Beschreibung und Bild. Es steht in der Eventliste, erscheint als Karte im Feed und am Tag selbst in der Match-Suche. Zusagen und Tickets über die App folgen."),
-            ("people", "Sichtbarkeit für euren Club", "Partnerclubs bekommen in der App eine eigene Beschreibung, Bilder und News. Wer euren Club als Favorit markiert, sieht eure neueste News direkt auf der Startseite."),
+            ("people", "Sichtbarkeit für euren Club", "Partnerclubs bekommen in der App eine eigene Beschreibung, Bilder und News. Wer euren Club als Favorit markiert, sieht eure News auf der Startseite und im Feed."),
             ("trophy", "Klar gekennzeichnet, ohne Datenhandel", "Gesponserte Events tragen den Hinweis \"Gesponsert von\" mit eurem Namen. Personenbezogene Daten der Nutzer geben wir nicht an Partner weiter. Nach dem Event bekommt ihr anonyme Zahlen, zum Beispiel wie viele zugesagt haben."),
         ],
         "how_kicker": "So läuft es ab",
@@ -259,7 +259,7 @@ P = {
         "get_h2": "Your event in the app. <em>Your people on the course.</em>",
         "get": [
             ("flag", "Events people see", "We create your event in the app with title, place, time, spots, description and image. It appears in the events list, as a card in the feed and on the day itself in the match search. Joining and tickets in the app will follow."),
-            ("people", "Visibility for your club", "Partner clubs get their own description, images and news in the app. Anyone who marks your club as a favourite sees your latest news right on the home screen."),
+            ("people", "Visibility for your club", "Partner clubs get their own description, images and news in the app. Anyone who marks your club as a favourite sees your news on the home screen and in the feed."),
             ("trophy", "Clearly labelled, no data trading", "Sponsored events carry the note \"Sponsored by\" with your name. We do not pass on users' personal data to partners. After the event you get anonymous numbers, for example how many people joined."),
         ],
         "how_kicker": "How it works",
@@ -640,12 +640,12 @@ write("index.html", home(de))
 write("en/index.html", home(en))
 write("impressum.html", legal_page(de, "impressum", "Impressum", "impressum.html", "/impressum", "", toc=False))
 write("datenschutz.html", legal_page(de, "datenschutz", "Datenschutzerklärung", "datenschutz.html", "/datenschutz", "",
-                                      stand="Stand: 5. Dezember 2026"))
+                                      stand="Stand: 26. Dezember 2026"))
 write("agb.html", legal_page(de, "agb", "Allgemeine Geschäftsbedingungen", "agb.html", "/agb", "",
                               stand="Fassung 1.1 vom 13. November 2026"))
 write("en/imprint.html", legal_page(en, "impressum", "Imprint", "impressum.html", "/en/imprint", "", toc=False))
 write("en/privacy.html", legal_page(en, "datenschutz", "Privacy Policy", "privacy-en.html", "/en/privacy", "",
-                                     stand="Last updated: 5 December 2026"))
+                                     stand="Last updated: 26 December 2026"))
 write("en/terms.html", legal_page(en, "agb", "Terms of Use", "terms-en.html", "/en/terms", "",
                                    stand="Version 1.1 of 13 November 2026"))
 write("partner.html", partner(de, "de"))
