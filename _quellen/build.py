@@ -98,6 +98,15 @@ T = {
         "m_p": "Club, Zeit und Flight siehst du in der App. Dort trittst du mit einem Tipp bei.",
         "m_button": "Im App Store laden",
         "m_hint": "Schon installiert? Tipp den Link in der Nachricht noch einmal an, dann öffnet sich das Match.",
+        # Einladung über den Link eines privaten Club-Events ohne installierte App (/e/<token>, Entscheidung der
+        # Gründer 28.12.2026). Ohne Daten zum Event: Ob der Link gilt, prüft erst die App.
+        "e_title": "Ein Event bei Mulligan",
+        "e_desc": "Tipp auf den Link, um das Event in der App zu öffnen.",
+        "e_kicker": "Einladung zum Event",
+        "e_h1": "Ein Club lädt <em>dich ein.</em>",
+        "e_p": "Datum, Ort und Zusagen siehst du in der App. Hat der Club ein Passwort gesetzt, gibst du es dort ein.",
+        "e_button": "Im App Store laden",
+        "e_hint": "Schon installiert? Tipp den Link noch einmal an, dann öffnet sich das Event.",
     },
     "en": {
         "lang": "en",
@@ -170,6 +179,13 @@ T = {
         "m_p": "You'll see the club, time and flight in the app. Join with one tap.",
         "m_button": "Download on the App Store",
         "m_hint": "Already installed? Tap the link in the message again to open the match.",
+        "e_title": "An event on Mulligan",
+        "e_desc": "Tap the link to open the event in the app.",
+        "e_kicker": "Event invite",
+        "e_h1": "A club is <em>inviting you.</em>",
+        "e_p": "You'll see the date, place and who's going in the app. If the club set a password, enter it there.",
+        "e_button": "Download on the App Store",
+        "e_hint": "Already installed? Tap the link again to open the event.",
     },
 }
 
@@ -192,6 +208,7 @@ PAIRS = {
     "agb": ("/agb", "/en/terms"),
     "partner": ("/partner", "/en/partner"),
     "match": ("/m", "/en/m"),
+    "event": ("/e", "/en/e"),
 }
 
 PARTNER_SUBJECT = {"de": "Partneranfrage%20Mulligan", "en": "Partner%20request%20Mulligan"}
@@ -281,8 +298,8 @@ def head(t, title, desc, path, key, noindex=False):
     canonical = DOMAIN + (path if path != "/" else "/")
     robots = '\n<meta name="robots" content="noindex">' if noindex else ""
     # Smart App Banner von Safari auf den Startseiten, seit dem Start im App Store (16.11.2026)
-    # und auf der Einladung zum Match (/m), die nur ohne installierte App erscheint
-    if (key == "home" and not noindex) or key == "match":
+    # und auf den Einladungen zum Match (/m) und zum Event (/e), die nur ohne installierte App erscheinen
+    if (key == "home" and not noindex) or key in ("match", "event"):
         robots += f'\n<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">'
     return f"""<!doctype html>
 <html lang="{t['lang']}">
@@ -625,6 +642,23 @@ def match_invite(t):
     return head(t, t["m_title"], t["m_desc"], path, "match", noindex=True) + header(t, "match") + body + footer(t)
 
 
+def event_invite(t):
+    """Ziel von Links zu privaten Club-Events, wenn die App fehlt. Mit App öffnet der Link das Event direkt
+    (Universal Links). Das Token im Pfad ist der Zugang: kein Referrer (vercel.json), nichts auf der Seite."""
+    path = "/e" if t["lang"] == "de" else "/en/e"
+    body = f"""<main id="inhalt" class="notfound">
+  <div class="wrap">
+    <p class="kicker">{t['e_kicker']}</p>
+    <h1>{t['e_h1']}</h1>
+    <p>{t['e_p']}</p>
+    <a class="mail" href="https://apps.apple.com/app/id{APP_STORE_ID}">{t['e_button']}</a>
+    <p class="mail-alt">{t['e_hint']}</p>
+  </div>
+</main>
+"""
+    return head(t, t["e_title"], t["e_desc"], path, "event", noindex=True) + header(t, "event") + body + footer(t)
+
+
 def write(rel, content):
     if content is None:
         return
@@ -640,12 +674,12 @@ write("index.html", home(de))
 write("en/index.html", home(en))
 write("impressum.html", legal_page(de, "impressum", "Impressum", "impressum.html", "/impressum", "", toc=False))
 write("datenschutz.html", legal_page(de, "datenschutz", "Datenschutzerklärung", "datenschutz.html", "/datenschutz", "",
-                                      stand="Stand: 26. Dezember 2026"))
+                                      stand="Stand: 29. Dezember 2026"))
 write("agb.html", legal_page(de, "agb", "Allgemeine Geschäftsbedingungen", "agb.html", "/agb", "",
                               stand="Fassung 1.1 vom 13. November 2026"))
 write("en/imprint.html", legal_page(en, "impressum", "Imprint", "impressum.html", "/en/imprint", "", toc=False))
 write("en/privacy.html", legal_page(en, "datenschutz", "Privacy Policy", "privacy-en.html", "/en/privacy", "",
-                                     stand="Last updated: 26 December 2026"))
+                                     stand="Last updated: 29 December 2026"))
 write("en/terms.html", legal_page(en, "agb", "Terms of Use", "terms-en.html", "/en/terms", "",
                                    stand="Version 1.1 of 13 November 2026"))
 write("partner.html", partner(de, "de"))
@@ -653,3 +687,5 @@ write("en/partner.html", partner(en, "en"))
 write("404.html", notfound(de))
 write("m.html", match_invite(de))
 write("en/m.html", match_invite(en))
+write("e.html", event_invite(de))
+write("en/e.html", event_invite(en))

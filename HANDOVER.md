@@ -49,6 +49,8 @@ Fester Claim: "Finde Mitspieler. Buche deinen Flight. Spiel öfter Golf." / "Fin
 | App | `assets/img/qr-app.svg` | `https://mulligan-playgolf.com/app`. Leitet per `vercel.json` weiter, bis zum Launch auf die Startseite. Zum Launch nur das Ziel in `vercel.json` auf den App-Store-Link ändern, der Code bleibt gleich. |
 | Instagram | `assets/img/qr-instagram.png` (400 px fürs Web) | `https://www.instagram.com/mulligan_playgolf/`, erzeugt in der Instagram-App. Original in voller Größe für Druck und Flyer: `_quellen/social/instagram-qr-mulligan_playgolf.png` |
 
+| Private Club-Events | `/e/<token>`, `/en/e/<token>` (seit 29.12.2026) | Öffnet das Event in der App (Universal Links, `.well-known/apple-app-site-association`). Ohne App zeigt `e.html` eine Einladung mit Link zum App Store. Das Token ist der Zugang: `vercel.json` setzt für `/e/*` `Referrer-Policy: no-referrer`. Den Pfad nie in Analysen oder Logs auswerten. |
+
 Auf dem Handy blendet die Seite die QR-Codes aus und zeigt nur Links.
 
 ## Rechtstexte
@@ -58,6 +60,7 @@ Auf dem Handy blendet die Seite die QR-Codes aus und zeigt nur Links.
 - **Stand 1.11.2026 zum Feed:** Nach jeder Runde fragt die App, ob die Runde in den Feed soll.
 
 ## Offen
+- [ ] Datenschutz 29.12.2026 (Statistiken für Clubs, private Events, Linien der Bahnen): erst mergen, wenn die App-Version mit diesen Funktionen erscheint und Louis die Migrationen eingespielt hat. Vorher anwaltlich prüfen lassen, ob Widerspruch für die Statistiken reicht (App-Repo `docs/recht/vor-dem-launch.md`, Nachtrag 29.12.2026).
 - [x] Zum Launch (16.11.2026): Ziel von `/app` in `vercel.json` auf den App-Store-Link stellen, "Bald im App Store" in `_quellen/build.py` ändern und das Smart App Banner in beide Startseiten setzen (siehe `README.md`).
 - [ ] Datenschutz zu Texas Scramble und App 1.1 (5.12.2026, PR #23): mergen, sobald die Gründer zugestimmt haben. Texas Scramble ist seit 1.12.2026 live, der Teil ist also sofort fällig. Danach im App-Repo den Punkt in `docs/10-todo.md` abhaken.
 - [ ] Vercel-Tarif klären: Hobby ist nur für nicht kommerzielle Nutzung, sauber wäre Pro (siehe `README.md`).
