@@ -13,6 +13,14 @@
           {
             "/": "/en/m/*",
             "comment": "Match-Link, englisch"
+          },
+          {
+            "/": "/e/*",
+            "comment": "Link zu einem privaten Club-Event"
+          },
+          {
+            "/": "/en/e/*",
+            "comment": "Link zu einem privaten Club-Event, englisch"
           }
         ]
       }
